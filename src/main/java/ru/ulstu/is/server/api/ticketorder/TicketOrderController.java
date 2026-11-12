@@ -30,6 +30,13 @@ public class TicketOrderController {
     @GetMapping
     public List<TicketOrderRs> getAll() { return ticketOrderService.getAll(); }
 
+    @GetMapping("/page")
+    public ru.ulstu.is.server.api.PageRs<TicketOrderRs> page(
+        @RequestParam(defaultValue = "0") @jakarta.validation.constraints.Min(0) int page,
+        @RequestParam(defaultValue = "12") @jakarta.validation.constraints.Min(1) @jakarta.validation.constraints.Max(100) int size) {
+        return ticketOrderService.getPage(page, size);
+    }
+
     @GetMapping("/{id}")
     public TicketOrderRs get(@PathVariable String id) { return ticketOrderService.get(id); }
 

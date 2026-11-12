@@ -30,6 +30,13 @@ public class AnimalController {
     @GetMapping
     public List<AnimalRs> getAll() { return animalService.getAll(); }
 
+    @GetMapping("/page")
+    public ru.ulstu.is.server.api.PageRs<AnimalRs> page(
+        @RequestParam(defaultValue = "0") @jakarta.validation.constraints.Min(0) int page,
+        @RequestParam(defaultValue = "12") @jakarta.validation.constraints.Min(1) @jakarta.validation.constraints.Max(100) int size) {
+        return animalService.getPage(page, size);
+    }
+
     @GetMapping("/{id}")
     public AnimalRs get(@PathVariable String id) { return animalService.get(id); }
 

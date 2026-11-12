@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 003-create-zoo-news
+      author: vzoo
+      comment: "Ручная миграция для новой сущности ZooNewsEntity"
+      changes:
+        - createTable:
+            tableName: zoo_news
+            columns:
+              - column:
+                  name: id
+                  type: varchar(255)
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: title
+                  type: varchar(255)
+              - column:
+                  name: text
+                  type: varchar(2048)
+      rollback:
+        - dropTable:
+            tableName: zoo_news

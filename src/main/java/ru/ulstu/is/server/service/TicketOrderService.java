@@ -27,6 +27,12 @@ public class TicketOrderService {
     public TicketOrderEntity getEntity(String id) {
         return repository.findById(id).orElseThrow(() -> new NotFoundException("TicketOrder", id));
     }
+    @Transactional(readOnly = true)
+    public ru.ulstu.is.server.api.PageRs<TicketOrderRs> getPage(int page, int size) {
+        var result = repository.findAll(org.springframework.data.domain.PageRequest.of(page, size, org.springframework.data.domain.Sort.by("id")))
+            .map(TicketOrderRs::fromEntity);
+        return ru.ulstu.is.server.api.PageRs.from(result);
+    }
     @Transactional
     public List<TicketOrderRs> getAll() { return repository.findAll().stream().map(TicketOrderRs::fromEntity).toList(); }
     @Transactional

@@ -1,0 +1,163 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-1-habitat
+      author: vzoo
+      changes:
+        - createTable:
+            tableName: habitat
+            columns:
+              - column:
+                  name: id
+                  type: varchar(255)
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: name
+                  type: varchar(255)
+              - column:
+                  name: square
+                  type: varchar(255)
+              - column:
+                  name: climate
+                  type: varchar(255)
+      rollback:
+        - dropTable:
+            tableName: habitat
+  - changeSet:
+      id: 001-2-diet
+      author: vzoo
+      changes:
+        - createTable:
+            tableName: diet
+            columns:
+              - column:
+                  name: id
+                  type: varchar(255)
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: name
+                  type: varchar(255)
+      rollback:
+        - dropTable:
+            tableName: diet
+  - changeSet:
+      id: 001-3-ticket_type
+      author: vzoo
+      changes:
+        - createTable:
+            tableName: ticket_type
+            columns:
+              - column:
+                  name: id
+                  type: varchar(255)
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: title
+                  type: varchar(255)
+              - column:
+                  name: price
+                  type: integer
+              - column:
+                  name: description
+                  type: varchar(255)
+      rollback:
+        - dropTable:
+            tableName: ticket_type
+  - changeSet:
+      id: 001-4-subscription
+      author: vzoo
+      changes:
+        - createTable:
+            tableName: subscription
+            columns:
+              - column:
+                  name: id
+                  type: varchar(255)
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: name
+                  type: varchar(255)
+              - column:
+                  name: email
+                  type: varchar(255)
+              - column:
+                  name: created_at
+                  type: varchar(255)
+      rollback:
+        - dropTable:
+            tableName: subscription
+  - changeSet:
+      id: 001-5-animal
+      author: vzoo
+      changes:
+        - createTable:
+            tableName: animal
+            columns:
+              - column:
+                  name: id
+                  type: varchar(255)
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: name
+                  type: varchar(255)
+              - column:
+                  name: description
+                  type: varchar(4096)
+              - column:
+                  name: image
+                  type: varchar(255)
+              - column:
+                  name: habitat_id
+                  type: varchar(255)
+              - column:
+                  name: diet_id
+                  type: varchar(255)
+      rollback:
+        - dropTable:
+            tableName: animal
+  - changeSet:
+      id: 001-6-ticket_order
+      author: vzoo
+      changes:
+        - createTable:
+            tableName: ticket_order
+            columns:
+              - column:
+                  name: id
+                  type: varchar(255)
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: visitor_name
+                  type: varchar(255)
+              - column:
+                  name: email
+                  type: varchar(255)
+              - column:
+                  name: ticket_type_id
+                  type: varchar(255)
+              - column:
+                  name: quantity
+                  type: integer
+              - column:
+                  name: visit_date
+                  type: varchar(255)
+              - column:
+                  name: total
+                  type: integer
+              - column:
+                  name: created_at
+                  type: varchar(255)
+      rollback:
+        - dropTable:
+            tableName: ticket_order

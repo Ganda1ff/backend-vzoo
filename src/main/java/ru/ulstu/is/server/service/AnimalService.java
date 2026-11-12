@@ -30,6 +30,12 @@ public class AnimalService {
     public AnimalEntity getEntity(String id) {
         return repository.findById(id).orElseThrow(() -> new NotFoundException("Animal", id));
     }
+    @Transactional(readOnly = true)
+    public ru.ulstu.is.server.api.PageRs<AnimalRs> getPage(int page, int size) {
+        var result = repository.findAll(org.springframework.data.domain.PageRequest.of(page, size, org.springframework.data.domain.Sort.by("id")))
+            .map(AnimalRs::fromEntity);
+        return ru.ulstu.is.server.api.PageRs.from(result);
+    }
     @Transactional
     public List<AnimalRs> getAll() { return repository.findAll().stream().map(AnimalRs::fromEntity).toList(); }
     @Transactional

@@ -20,6 +20,10 @@ export class BaseApi<T extends BaseEntity> {
     return this.request<T[]>(this.baseUrl, { signal })
   }
 
+  async getPage(page = 0, size = 12, signal?: AbortSignal): Promise<{content: T[]; number: number; totalPages: number; totalElements: number; first: boolean; last: boolean}> {
+    return this.request(`${this.baseUrl}/page?page=${page}&size=${size}`, {signal})
+  }
+
   async get(id: string | number, signal?: AbortSignal): Promise<T> {
     return this.request<T>(`${this.baseUrl}/${id}`, { signal })
   }

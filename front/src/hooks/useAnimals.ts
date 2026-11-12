@@ -11,6 +11,8 @@ function attachRelations(animals: Animal[], habitats: Habitat[], diets: Diet[]) 
 }
 
 export function useAnimals() {
+  const [page, setPage] = useState(0)
+  const [totalPages, setTotalPages] = useState(0)
   const [animals, setAnimals] = useState<Animal[]>([])
   const [status, setStatus] = useState<Status>(STATUS.LOADING)
   const [error, setError] = useState<string | null>(null)
@@ -20,11 +22,12 @@ export function useAnimals() {
       setStatus(STATUS.LOADING)
       setError(null)
       const [animalsData, habitatsData, dietsData] = await Promise.all([
-        animalsApi.getAll(signal),
+        animalsApi.getPage(page, 12, signal),
         habitatsApi.getAll(signal),
         dietsApi.getAll(signal),
       ])
-      setAnimals(attachRelations(animalsData, habitatsData, dietsData))
+      setAnimals(attachRelations(animalsData.content, habitatsData, dietsData))
+      setTotalPages(animalsData.totalPages)
       setStatus(STATUS.SUCCESS)
     } catch (error_) {
       const err = error_ as Error
@@ -33,7 +36,7 @@ export function useAnimals() {
         setStatus(STATUS.ERROR)
       }
     }
-  }, [])
+  }, [page])
 
   const removeAnimal = useCallback(async (id: string) => {
     const controller = new AbortController()
@@ -59,5 +62,5 @@ export function useAnimals() {
     return () => controller.abort()
   }, [loadAnimals])
 
-  return { animals, status, error, isLoading: status === STATUS.LOADING, removeAnimal, reload: loadAnimals }
+  return { animals, page, setPage, totalPages, status, error, isLoading: status === STATUS.LOADING, removeAnimal, reload: loadAnimals }
 }

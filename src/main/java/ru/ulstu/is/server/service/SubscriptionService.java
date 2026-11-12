@@ -21,6 +21,12 @@ public class SubscriptionService {
     public SubscriptionEntity getEntity(String id) {
         return repository.findById(id).orElseThrow(() -> new NotFoundException("Subscription", id));
     }
+    @Transactional(readOnly = true)
+    public ru.ulstu.is.server.api.PageRs<SubscriptionRs> getPage(int page, int size) {
+        var result = repository.findAll(org.springframework.data.domain.PageRequest.of(page, size, org.springframework.data.domain.Sort.by("id")))
+            .map(SubscriptionRs::fromEntity);
+        return ru.ulstu.is.server.api.PageRs.from(result);
+    }
     @Transactional
     public List<SubscriptionRs> getAll() { return repository.findAll().stream().map(SubscriptionRs::fromEntity).toList(); }
     @Transactional

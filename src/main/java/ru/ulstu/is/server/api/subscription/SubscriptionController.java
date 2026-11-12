@@ -2,6 +2,7 @@ package ru.ulstu.is.server.api.subscription;
 
 import java.util.List;
 
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -26,17 +27,34 @@ public class SubscriptionController {
     }
 
     @GetMapping
-    public List<SubscriptionRs> getAll() { return subscriptionService.getAll(); }
+    public List<SubscriptionRs> getAll() {
+        return subscriptionService.getAll();
+    }
+
+    @GetMapping("/page")
+    public ru.ulstu.is.server.api.PageRs<SubscriptionRs> page(
+            @RequestParam(defaultValue = "0") @jakarta.validation.constraints.Min(0) int page,
+            @RequestParam(defaultValue = "12") @jakarta.validation.constraints.Min(1) @jakarta.validation.constraints.Max(100) int size) {
+        return subscriptionService.getPage(page, size);
+    }
 
     @GetMapping("/{id}")
-    public SubscriptionRs get(@PathVariable String id) { return subscriptionService.get(id); }
+    public SubscriptionRs get(@PathVariable String id) {
+        return subscriptionService.get(id);
+    }
 
     @PostMapping
-    public SubscriptionRs create(@RequestBody @Valid SubscriptionRq dto) { return subscriptionService.create(dto); }
+    public SubscriptionRs create(@RequestBody @Valid SubscriptionRq dto) {
+        return subscriptionService.create(dto);
+    }
 
     @PutMapping("/{id}")
-    public SubscriptionRs update(@PathVariable String id, @RequestBody @Valid SubscriptionRq dto) { return subscriptionService.update(id, dto); }
+    public SubscriptionRs update(@PathVariable String id, @RequestBody @Valid SubscriptionRq dto) {
+        return subscriptionService.update(id, dto);
+    }
 
     @DeleteMapping("/{id}")
-    public SubscriptionRs delete(@PathVariable String id) { return subscriptionService.delete(id); }
+    public SubscriptionRs delete(@PathVariable String id) {
+        return subscriptionService.delete(id);
+    }
 }

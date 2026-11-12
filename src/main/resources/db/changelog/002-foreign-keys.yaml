@@ -1,0 +1,43 @@
+databaseChangeLog:
+  - changeSet:
+      id: 002-1-fk_animal_habitat
+      author: vzoo
+      changes:
+        - addForeignKeyConstraint:
+            baseTableName: animal
+            baseColumnNames: habitat_id
+            referencedTableName: habitat
+            referencedColumnNames: id
+            constraintName: fk_animal_habitat
+      rollback:
+        - dropForeignKeyConstraint:
+            baseTableName: animal
+            constraintName: fk_animal_habitat
+  - changeSet:
+      id: 002-2-fk_animal_diet
+      author: vzoo
+      changes:
+        - addForeignKeyConstraint:
+            baseTableName: animal
+            baseColumnNames: diet_id
+            referencedTableName: diet
+            referencedColumnNames: id
+            constraintName: fk_animal_diet
+      rollback:
+        - dropForeignKeyConstraint:
+            baseTableName: animal
+            constraintName: fk_animal_diet
+  - changeSet:
+      id: 002-3-fk_ticket_order_ticket_type
+      author: vzoo
+      changes:
+        - addForeignKeyConstraint:
+            baseTableName: ticket_order
+            baseColumnNames: ticket_type_id
+            referencedTableName: ticket_type
+            referencedColumnNames: id
+            constraintName: fk_ticket_order_ticket_type
+      rollback:
+        - dropForeignKeyConstraint:
+            baseTableName: ticket_order
+            constraintName: fk_ticket_order_ticket_type
