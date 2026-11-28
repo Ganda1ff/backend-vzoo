@@ -1,6 +1,7 @@
 package ru.ulstu.is.server.api;
 
 import java.util.List;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import ru.ulstu.is.server.entity.ZooNewsEntity;
 import ru.ulstu.is.server.repository.ZooNewsRepository;
@@ -21,6 +22,7 @@ public class ZooNewsController {
         return repository.findAll();
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping
     @Transactional
     public ZooNewsEntity create(@RequestBody ZooNewsEntity news) {

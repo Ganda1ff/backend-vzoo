@@ -1,3 +1,4 @@
+import { authorizedFetch } from './auth'
 import type { BaseEntity } from '../types/entities'
 
 const API_URL = 'http://localhost:8080/api/1.0'
@@ -10,8 +11,12 @@ export class BaseApi<T extends BaseEntity> {
   }
 
   protected async request<R>(url: string, options: RequestInit = {}): Promise<R> {
-    const response = await fetch(url, options)
-    if (!response.ok) throw new Error(`Ошибка HTTP: ${response.status}`)
+    const response = await authorizedFetch(url, options)
+    if (!response.ok) {
+      let details = ""
+      try { details = (await response.text()).slice(0, 350) } catch { /* ignore */ }
+      throw new Error(`Ошибка HTTP ${response.status}${details ? `: ${details}` : ""}`)
+    }
     if (response.status === 204) return undefined as R
     return (await response.json()) as R
   }

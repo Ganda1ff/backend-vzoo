@@ -1,6 +1,7 @@
 package ru.ulstu.is.server.api.diet;
 
 import java.util.List;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.RequestParam;
 import ru.ulstu.is.server.entity.DietAnimalStatsProjection;
 
@@ -37,16 +38,19 @@ public class DietController {
         return dietService.get(id);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping
     public DietRs create(@RequestBody @Valid DietRq dto) {
         return dietService.create(dto);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/{id}")
     public DietRs update(@PathVariable String id, @RequestBody @Valid DietRq dto) {
         return dietService.update(id, dto);
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{id}")
     public DietRs delete(@PathVariable String id) {
         return dietService.delete(id);

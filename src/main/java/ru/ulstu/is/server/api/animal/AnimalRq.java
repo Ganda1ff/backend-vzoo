@@ -7,8 +7,8 @@ import ru.ulstu.is.server.entity.HabitatEntity;
 import jakarta.validation.constraints.Size;
 
 public record AnimalRq(
-        @NotBlank @Size(min = 2, max = 20) String name,
-        @NotBlank @Size(min = 10, max = 100) String description,
+        @NotBlank @Size(min = 2, max = 255) String name,
+        @NotBlank @Size(min = 10, max = 4096) String description,
         @NotBlank String image,
         @NotBlank String habitatId,
         @NotBlank String dietId) {

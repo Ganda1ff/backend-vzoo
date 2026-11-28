@@ -11,15 +11,15 @@ plugins {
     id 'io.freefair.lombok' version '9.8.3'
 }
 group = 'ru.ulstu.is'
-version = '4.0.0'
-description = 'V-ZOO REST API laboratory work 4'
+version = '5.0.0'
+description = 'V-ZOO REST API laboratory work 5'
 def targetJDK = JavaVersion.VERSION_21
 def activeProfile = project.hasProperty('prod') ? 'prod' : 'dev'
 def h2Url = 'jdbc:h2:file:./data/vzoo_lab4;DB_CLOSE_ON_EXIT=FALSE'
 repositories { mavenCentral() }
 jar { enabled = false }
-bootJar { archiveFileName = "vzoo-lab4-${version}.jar" }
-tasks.withType(JavaCompile).configureEach { options.release = 21 }
+bootJar { archiveFileName = "vzoo-lab5-${version}.jar" }
+tasks.withType(JavaCompile).configureEach { options.release = 21; options.compilerArgs += ['-parameters'] }
 bootRun { args '--spring.profiles.active=' + activeProfile }
 tasks.named('test') { useJUnitPlatform(); systemProperty 'spring.profiles.active', 'test' }
 dependencies {

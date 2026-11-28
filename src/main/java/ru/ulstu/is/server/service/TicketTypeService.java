@@ -15,24 +15,37 @@ import ru.ulstu.is.server.repository.TicketTypeRepository;
 public class TicketTypeService {
     private final TicketTypeRepository repository;
 
-    public TicketTypeService(TicketTypeRepository repository) { this.repository = repository; }
+    public TicketTypeService(TicketTypeRepository repository) {
+        this.repository = repository;
+    }
 
     @Transactional
     public TicketTypeEntity getEntity(String id) {
-        return repository.findById(id).orElseThrow(() -> new NotFoundException("TicketType", id));
+        return repository.findById(id).orElseThrow(() -> new NotFoundException("TicketType", "id", id));
     }
+
     @Transactional
-    public List<TicketTypeRs> getAll() { return repository.findAll().stream().map(TicketTypeRs::fromEntity).toList(); }
+    public List<TicketTypeRs> getAll() {
+        return repository.findAll().stream().map(TicketTypeRs::fromEntity).toList();
+    }
+
     @Transactional
-    public TicketTypeRs get(String id) { return TicketTypeRs.fromEntity(getEntity(id)); }
+    public TicketTypeRs get(String id) {
+        return TicketTypeRs.fromEntity(getEntity(id));
+    }
+
     @Transactional
-    public TicketTypeRs create(TicketTypeRq dto) { return TicketTypeRs.fromEntity(repository.save(dto.toEntity())); }
+    public TicketTypeRs create(TicketTypeRq dto) {
+        return TicketTypeRs.fromEntity(repository.save(dto.toEntity()));
+    }
+
     @Transactional
     public TicketTypeRs update(String id, TicketTypeRq dto) {
         final TicketTypeEntity entity = getEntity(id);
         dto.applyTo(entity);
         return TicketTypeRs.fromEntity(repository.save(entity));
     }
+
     @Transactional
     public TicketTypeRs delete(String id) {
         final TicketTypeEntity entity = getEntity(id);

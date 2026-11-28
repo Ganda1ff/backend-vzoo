@@ -1,6 +1,7 @@
 package ru.ulstu.is.server.api.animal;
 
 import java.util.List;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.RequestParam;
 import ru.ulstu.is.server.entity.HabitatAnimalStatsProjection;
 
@@ -40,12 +41,15 @@ public class AnimalController {
     @GetMapping("/{id}")
     public AnimalRs get(@PathVariable String id) { return animalService.get(id); }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping
     public AnimalRs create(@RequestBody @Valid AnimalRq dto) { return animalService.create(dto); }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/{id}")
     public AnimalRs update(@PathVariable String id, @RequestBody @Valid AnimalRq dto) { return animalService.update(id, dto); }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{id}")
     public AnimalRs delete(@PathVariable String id) { return animalService.delete(id); }
     @GetMapping("/statistics")

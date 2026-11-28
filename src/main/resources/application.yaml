@@ -9,9 +9,9 @@ spring:
     open-in-view: false
   liquibase:
     change-log: classpath:db/changelog/db.changelog-master.yaml
-    enabled: false
-  vzoo:
-    seed-data: true
+    enabled: true
+vzoo:
+  seed-data: true
 springdoc:
   swagger-ui:
     enabled: true

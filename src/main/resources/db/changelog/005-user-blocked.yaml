@@ -1,0 +1,18 @@
+databaseChangeLog:
+  - changeSet:
+      id: 005-user-blocked
+      author: vzoo
+      changes:
+        - addColumn:
+            tableName: users
+            columns:
+              - column:
+                  name: blocked
+                  type: boolean
+                  defaultValueBoolean: false
+                  constraints:
+                    nullable: false
+      rollback:
+        - dropColumn:
+            tableName: users
+            columnName: blocked

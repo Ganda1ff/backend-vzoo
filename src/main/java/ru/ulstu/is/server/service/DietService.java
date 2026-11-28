@@ -22,7 +22,7 @@ public class DietService {
 
     @Transactional
     public DietEntity getEntity(String id) {
-        return repository.findById(id).orElseThrow(() -> new NotFoundException("Diet", id));
+        return repository.findById(id).orElseThrow(() -> new NotFoundException("Diet", "id", id));
     }
 
     @Transactional

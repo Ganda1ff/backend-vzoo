@@ -51,7 +51,7 @@ export function useAnimalForm(animalId?: string) {
     } catch (error_) {
       const err = error_ as Error
       if (err.name !== 'AbortError') {
-        setError('Не удалось сохранить карточку животного')
+        setError(`Не удалось сохранить карточку животного. ${err.message}`)
         setStatus(STATUS.ERROR)
       }
       throw error_

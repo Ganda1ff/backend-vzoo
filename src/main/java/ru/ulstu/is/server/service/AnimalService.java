@@ -28,24 +28,35 @@ public class AnimalService {
 
     @Transactional
     public AnimalEntity getEntity(String id) {
-        return repository.findById(id).orElseThrow(() -> new NotFoundException("Animal", id));
+        return repository.findById(id).orElseThrow(() -> new NotFoundException("Animal", "id", id));
     }
+
     @Transactional(readOnly = true)
     public ru.ulstu.is.server.api.PageRs<AnimalRs> getPage(int page, int size) {
-        var result = repository.findAll(org.springframework.data.domain.PageRequest.of(page, size, org.springframework.data.domain.Sort.by("id")))
-            .map(AnimalRs::fromEntity);
+        var result = repository
+                .findAll(org.springframework.data.domain.PageRequest.of(page, size,
+                        org.springframework.data.domain.Sort.by("id")))
+                .map(AnimalRs::fromEntity);
         return ru.ulstu.is.server.api.PageRs.from(result);
     }
+
     @Transactional
-    public List<AnimalRs> getAll() { return repository.findAll().stream().map(AnimalRs::fromEntity).toList(); }
+    public List<AnimalRs> getAll() {
+        return repository.findAll().stream().map(AnimalRs::fromEntity).toList();
+    }
+
     @Transactional
-    public AnimalRs get(String id) { return AnimalRs.fromEntity(getEntity(id)); }
+    public AnimalRs get(String id) {
+        return AnimalRs.fromEntity(getEntity(id));
+    }
+
     @Transactional
     public AnimalRs create(AnimalRq dto) {
         final HabitatEntity habitat = habitatService.getEntity(dto.habitatId());
         final DietEntity diet = dietService.getEntity(dto.dietId());
         return AnimalRs.fromEntity(repository.save(dto.toEntity(habitat, diet)));
     }
+
     @Transactional
     public AnimalRs update(String id, AnimalRq dto) {
         final HabitatEntity habitat = habitatService.getEntity(dto.habitatId());
@@ -54,12 +65,14 @@ public class AnimalService {
         dto.applyTo(entity, habitat, diet);
         return AnimalRs.fromEntity(repository.save(entity));
     }
+
     @Transactional
     public AnimalRs delete(String id) {
         final AnimalEntity entity = getEntity(id);
         repository.delete(entity);
         return AnimalRs.fromEntity(entity);
     }
+
     @Transactional(readOnly = true)
     public List<HabitatAnimalStatsProjection> getHabitatStatistics(String climate) {
         return repository.getAnimalCountByHabitat(climate);

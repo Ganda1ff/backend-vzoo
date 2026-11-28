@@ -9,6 +9,5 @@ public record PageRs<T>(List<T> content, int number, int size, long totalElement
         return new PageRs<>(page.getContent(), page.getNumber(), page.getSize(), page.getTotalElements(),
                 page.getTotalPages(), page.isFirst(), page.isLast());
     }
-}
 
-// ./gradlew bootRun -Pprod --args='--vzoo.bulk-count=1000'
+}

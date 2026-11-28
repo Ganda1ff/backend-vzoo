@@ -19,12 +19,16 @@ export function AnimalForm({ initialAnimal, diets, habitats, status, onSave, onC
 
   async function handleSubmit(event: React.FormEvent) {
     event.preventDefault()
-    if (!formData.name.trim()) return setFormError('Введите название животного')
-    if (!formData.description.trim()) return setFormError('Введите описание животного')
+    const name = formData.name.trim()
+    const description = formData.description.trim()
+    if (name.length < 2 || name.length > 255) return setFormError('Название должно содержать от 2 до 255 символов')
+    if (description.length < 10 || description.length > 4096) return setFormError('Описание должно содержать от 10 до 4096 символов')
     if (!formData.image.trim()) return setFormError('Укажите путь к изображению')
     if (!formData.habitatId || !formData.dietId) return setFormError('Выберите среду обитания и тип питания')
     setFormError('')
-    await onSave({ ...formData, name: formData.name.trim(), description: formData.description.trim(), image: formData.image.trim() })
+    try {
+      await onSave({ ...formData, name, description, image: formData.image.trim() })
+    } catch { /* useAnimalForm displays the error from server */ }
   }
 
   const isSaving = status === STATUS.SAVING

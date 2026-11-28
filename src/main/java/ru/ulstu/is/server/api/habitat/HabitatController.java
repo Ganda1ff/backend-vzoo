@@ -2,6 +2,7 @@ package ru.ulstu.is.server.api.habitat;
 
 import java.util.List;
 
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -31,12 +32,15 @@ public class HabitatController {
     @GetMapping("/{id}")
     public HabitatRs get(@PathVariable String id) { return habitatService.get(id); }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping
     public HabitatRs create(@RequestBody @Valid HabitatRq dto) { return habitatService.create(dto); }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/{id}")
     public HabitatRs update(@PathVariable String id, @RequestBody @Valid HabitatRq dto) { return habitatService.update(id, dto); }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{id}")
     public HabitatRs delete(@PathVariable String id) { return habitatService.delete(id); }
 }

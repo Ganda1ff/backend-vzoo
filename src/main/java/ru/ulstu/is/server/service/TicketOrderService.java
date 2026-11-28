@@ -25,23 +25,34 @@ public class TicketOrderService {
 
     @Transactional
     public TicketOrderEntity getEntity(String id) {
-        return repository.findById(id).orElseThrow(() -> new NotFoundException("TicketOrder", id));
+        return repository.findById(id).orElseThrow(() -> new NotFoundException("TicketOrder", "id", id));
     }
+
     @Transactional(readOnly = true)
     public ru.ulstu.is.server.api.PageRs<TicketOrderRs> getPage(int page, int size) {
-        var result = repository.findAll(org.springframework.data.domain.PageRequest.of(page, size, org.springframework.data.domain.Sort.by("id")))
-            .map(TicketOrderRs::fromEntity);
+        var result = repository
+                .findAll(org.springframework.data.domain.PageRequest.of(page, size,
+                        org.springframework.data.domain.Sort.by("id")))
+                .map(TicketOrderRs::fromEntity);
         return ru.ulstu.is.server.api.PageRs.from(result);
     }
+
     @Transactional
-    public List<TicketOrderRs> getAll() { return repository.findAll().stream().map(TicketOrderRs::fromEntity).toList(); }
+    public List<TicketOrderRs> getAll() {
+        return repository.findAll().stream().map(TicketOrderRs::fromEntity).toList();
+    }
+
     @Transactional
-    public TicketOrderRs get(String id) { return TicketOrderRs.fromEntity(getEntity(id)); }
+    public TicketOrderRs get(String id) {
+        return TicketOrderRs.fromEntity(getEntity(id));
+    }
+
     @Transactional
     public TicketOrderRs create(TicketOrderRq dto) {
         final TicketTypeEntity ticketType = ticketTypeService.getEntity(dto.ticketTypeId());
         return TicketOrderRs.fromEntity(repository.save(dto.toEntity(ticketType)));
     }
+
     @Transactional
     public TicketOrderRs update(String id, TicketOrderRq dto) {
         final TicketTypeEntity ticketType = ticketTypeService.getEntity(dto.ticketTypeId());
@@ -49,12 +60,14 @@ public class TicketOrderService {
         dto.applyTo(entity, ticketType);
         return TicketOrderRs.fromEntity(repository.save(entity));
     }
+
     @Transactional
     public TicketOrderRs delete(String id) {
         final TicketOrderEntity entity = getEntity(id);
         repository.delete(entity);
         return TicketOrderRs.fromEntity(entity);
     }
+
     @Transactional(readOnly = true)
     public List<TicketSalesStatsProjection> getSalesStatistics(String fromDate) {
         return repository.getSalesStats(fromDate);

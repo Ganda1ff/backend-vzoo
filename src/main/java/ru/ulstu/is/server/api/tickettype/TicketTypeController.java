@@ -2,6 +2,7 @@ package ru.ulstu.is.server.api.tickettype;
 
 import java.util.List;
 
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -31,12 +32,15 @@ public class TicketTypeController {
     @GetMapping("/{id}")
     public TicketTypeRs get(@PathVariable String id) { return ticketTypeService.get(id); }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping
     public TicketTypeRs create(@RequestBody @Valid TicketTypeRq dto) { return ticketTypeService.create(dto); }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/{id}")
     public TicketTypeRs update(@PathVariable String id, @RequestBody @Valid TicketTypeRq dto) { return ticketTypeService.update(id, dto); }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{id}")
     public TicketTypeRs delete(@PathVariable String id) { return ticketTypeService.delete(id); }
 }

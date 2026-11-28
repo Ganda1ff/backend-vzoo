@@ -5,3 +5,7 @@ databaseChangeLog:
       file: db/changelog/002-foreign-keys.yaml
   - include:
       file: db/changelog/003-zoo-news.yaml
+  - include:
+      file: db/changelog/004-create-users.yaml
+  - include:
+      file: db/changelog/005-user-blocked.yaml
